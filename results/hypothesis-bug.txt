@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/claude/work/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 9 items
+
+tests_hypothesis/test_properties.py ........F                            [100%]
+
+=================================== FAILURES ===================================
+____________________ test_total_score_invalid_field_raises _____________________
+
+    @given(case=one_invalid_input())
+>   def test_total_score_invalid_field_raises(case):
+                   ^^^
+
+tests_hypothesis/test_properties.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = ('lab', {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...})
+
+    @given(case=one_invalid_input())
+    def test_total_score_invalid_field_raises(case):
+        bad, args = case
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_invalid_field_raises(
+E           case=('lab', {'att': 0, 'lab': 41, 'quiz1': 0, 'quiz2': 0, 'exam': 0}),
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/claude/work/lab13-autogen/calc.py:66
+
+tests_hypothesis/test_properties.py:112: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-15--fa73138e.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_invalid_field_raises
+========================= 1 failed, 8 passed in 1.34s ==========================
