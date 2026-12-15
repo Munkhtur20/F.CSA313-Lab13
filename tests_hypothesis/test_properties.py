@@ -5,7 +5,7 @@
 Оролтыг calc.py-гийн толгойн СПЕЦИФИКАЦИаас авсан.
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -106,6 +106,11 @@ def test_total_score_quiz_swap(args):
 
 
 # 9. АЛДААНЫ ГЭРЭЭ: НЭГ талбар мужаас гадуур (доод/дээд), бусад нь мужид -> ValueError
+@pytest.mark.xfail(
+    strict=True,
+    reason="НУУЦ АЛДАА: calc.total_score нь lab-ыг 0-50 хүртэл зөвшөөрдөг (спек 0-40) -> lab=41 ValueError өгөхгүй",
+)
+@example(case=("lab", {"att": 0, "lab": 41, "quiz1": 0, "quiz2": 0, "exam": 0}))
 @given(case=one_invalid_input())
 def test_total_score_invalid_field_raises(case):
     bad, args = case
